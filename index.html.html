@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Jinni Croal — 品牌运营与AI增效</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --bg: #FAFAF8;
+  --bg-warm: #F5F4F0;
+  --surface: #FFFFFF;
+  --text: #1A1A1A;
+  --text-secondary: #5A5A5A;
+  --text-muted: #999999;
+  --accent: #5C6B3A;
+  --accent-hover: #4A5A2E;
+  --accent-soft: rgba(92, 107, 58, 0.08);
+  --border: rgba(0,0,0,0.06);
+  --border-hover: rgba(0,0,0,0.12);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.03);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.06);
+  --shadow-lg: 0 24px 60px rgba(0,0,0,0.08);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --transition: cubic-bezier(0.4, 0, 0.2, 1);
+  --bg-office: url('images/bg-office.jpg');
+  --bg-city: url('images/bg-city.jpg');
+  --bg-desk: url('images/bg-desk.jpg');
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle full-page ambient texture */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(92,107,58,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(139,149,109,0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 10px; }
+
+/* ===== TYPOGRAPHY ===== */
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.25rem 4vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s var(--transition), backdrop-filter 0.4s var(--transition);
+}
+
+.nav.scrolled {
+  background: rgba(250,250,248,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links > li {
+  position: relative;
+}
+
+.nav-links > li > a {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.3s var(--transition);
+  padding: 1.25rem 1rem;
+  position: relative;
+}
+
+.nav-links > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0.75rem;
+  left: 1rem;
+  right: 1rem;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--transition);
+}
+
+.nav-links > li > a:hover,
+.nav-links > li > a.active {
+  color: var(--text);
+}
+
+.nav-links > li > a:hover::after,
+.nav-links > li > a.active::after {
+  transform: scaleX(1);
+}
+
+/* Mega Menu Dropdown */
+.mega-dropdown {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  min-width: 220px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s var(--transition);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+}
+
+.nav-links > li:hover .mega-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+}
+
+.mega-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.mega-item:last-child {
+  border-bottom: none;
+}
+
+.mega-item:hover {
+  padding-left: 4px;
+}
+
+.mega-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.mega-sublabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Contact Panel */
+.contact-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  max-width: 90vw;
+  height: 100vh;
+  background: var(--surface);
+  z-index: 500;
+  padding: 5rem 2.5rem 2rem;
+  border-left: 1px solid var(--border);
+  box-shadow: -10px 0 40px rgba(0,0,0,0.08);
+  transform: translateX(100%);
+  transition: transform 0.5s var(--transition);
+  overflow-y: auto;
+}
+
+.contact-panel.open {
+  transform: translateX(0);
+}
+
+.contact-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.3s;
+}
+
+.contact-close:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.contact-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.contact-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: all 0.3s var(--transition);
+}
+
+.contact-row:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.contact-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.contact-row:hover .contact-icon {
+  background: var(--accent);
+  color: #fff;
+}
+
+.contact-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.contact-value {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.contact-panel-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.2);
+  backdrop-filter: blur(4px);
+  z-index: 499;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s var(--transition);
+}
+
+.contact-panel-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-cta {
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.55rem 1.25rem;
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.3s var(--transition);
+  border: 1.5px solid var(--accent);
+  cursor: pointer;
+}
+
+.nav-cta:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(92,107,58,0.15);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--text);
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  padding: 6rem 4vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 8vw 4rem 12vw;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  background: var(--bg-office) center 30% / cover no-repeat;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg,
+    rgba(250,250,248,0.92) 0%,
+    rgba(250,250,248,0.88) 30%,
+    rgba(250,250,248,0.82) 55%,
+    rgba(250,250,248,0.90) 80%,
+    var(--bg) 100%);
+  z-index: 0;
+}
+
+.hero-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-avatar-wrap {
+  margin-bottom: 2rem;
+}
+
+.hero-avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+  border: 3px solid var(--surface);
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  max-width: 440px;
+  margin: 0 auto 2.25rem;
+}
+
+.hero-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.info-tag {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s var(--transition);
+}
+
+.info-tag:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.info-tag i {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.hero-scroll i {
+  font-size: 0.8rem;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ===== PROJECTS ===== */
+.projects-section {
+  background: var(--bg-city) center 40% / cover no-repeat;
+  border-radius: var(--radius-lg);
+  padding: 6rem 4vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg,
+    rgba(245,244,240,0.96) 0%,
+    rgba(245,244,240,0.93) 50%,
+    rgba(245,244,240,0.88) 100%);
+  z-index: 0;
+}
+
+.projects-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.projects-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.project-item {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.4s var(--transition);
+  cursor: pointer;
+}
+
+.project-item:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.project-image-wrap {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 56.25%;
+  background: var(--bg-warm);
+}
+
+.project-image-wrap img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--transition);
+}
+
+.project-item:hover .project-image-wrap img {
+  transform: scale(1.04);
+}
+
+.project-num {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.9);
+  line-height: 1;
+  z-index: 2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.project-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.project-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.project-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  margin-top: 0.25rem;
+  transition: gap 0.3s var(--transition);
+  width: fit-content;
+}
+
+.project-link:hover {
+  gap: 0.75rem;
+}
+
+/* ===== MORE PROJECTS ===== */
+/* ===== MORE CAMPAIGNS - Horizontal Auto-Scroll Carousel ===== */
+.more-section {
+  padding: 6rem 4vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: linear-gradient(135deg,
+    rgba(92,107,58,0.025) 0%,
+    transparent 40%,
+    rgba(180,160,120,0.03) 100%);
+}
+
+.more-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.more-track {
+  position: relative;
+  width: 100%;
+}
+
+.more-slide {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 0.5rem;
+  width: 100%;
+  opacity: 0;
+  position: absolute;
+  top: 0; left: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.more-slide:first-child {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Slide animations */
+.more-slide:nth-child(1) { animation: slideFade1 15s ease-in-out infinite; }
+.more-slide:nth-child(2) { animation: slideFade2 15s ease-in-out infinite; }
+.more-slide:nth-child(3) { animation: slideFade3 15s ease-in-out infinite; }
+
+@keyframes slideFade1 {
+  0%, 30%   { opacity: 1; pointer-events: auto; }
+  33%, 93%  { opacity: 0; pointer-events: none; }
+  96%, 100% { opacity: 1; pointer-events: auto; }
+}
+
+@keyframes slideFade2 {
+  0%, 30%   { opacity: 0; pointer-events: none; }
+  33%, 58%  { opacity: 1; pointer-events: auto; }
+  61%, 100% { opacity: 0; pointer-events: none; }
+}
+
+@keyframes slideFade3 {
+  0%, 58%  { opacity: 0; pointer-events: none; }
+  61%, 88% { opacity: 1; pointer-events: auto; }
+  91%, 100% { opacity: 0; pointer-events: none; }
+}
+
+.more-card {
+  display: flex;
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.4s var(--transition);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.more-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.more-thumb {
+  position: relative;
+  width: 38%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--bg-warm);
+}
+
+.more-thumb::before {
+  content: '';
+  display: block;
+  padding-bottom: 140%;
+}
+
+.more-thumb img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.5rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.more-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.more-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.more-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Carousel dots */
+.more-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  margin-bottom: 4rem;
+}
+
+.more-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+}
+
+.more-dot.active {
+  background: var(--accent);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* ===== ADVANTAGES ===== */
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+
+.adv-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 2rem;
+  transition: all 0.4s var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: default;
+  overflow: hidden;
+}
+
+.adv-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.adv-card-num {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--accent);
+  opacity: 0.35;
+  letter-spacing: 0.05em;
+}
+
+.adv-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 1.5rem 0;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.adv-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.875rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.adv-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 0.875rem;
+}
+
+.adv-card-quote {
+  display: block;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  margin-top: auto;
+}
+
+/* ===== SKILLS ===== */
+.skills-section {
+  background: var(--bg-desk) center 60% / cover no-repeat;
+  border-radius: var(--radius-lg);
+  padding: 6rem 4vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(160deg,
+    rgba(245,244,240,0.95) 0%,
+    rgba(245,244,240,0.92) 60%,
+    rgba(245,244,240,0.87) 100%);
+  z-index: 0;
+}
+
+.skills-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.skills-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 2rem;
+  transition: all 0.4s var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+
+.skill-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.skill-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text);
+  opacity: 0.2;
+  line-height: 1;
+  transition: opacity 0.3s;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+.skill-card:hover .skill-num {
+  opacity: 0.4;
+  color: var(--accent);
+}
+
+.skill-icon {
+  font-size: 1rem;
+  color: var(--accent);
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+.skill-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.skill-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.skill-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+  transition: opacity 0.3s var(--transition);
+}
+
+.skill-card:hover .skill-hint {
+  opacity: 0;
+}
+
+.skill-body {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--transition), opacity 0.4s var(--transition), margin-top 0.3s var(--transition);
+  margin-top: 0;
+}
+
+.skill-card:hover .skill-body {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 1rem;
+}
+
+.skill-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.skill-quote {
+  display: block;
+  margin-top: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--accent);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+/* ===== EXPERIENCE ===== */
+#experience {
+  position: relative;
+  overflow: hidden;
+}
+#experience::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg-city) right center / 50% auto no-repeat;
+  opacity: 0.035;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 30%, black 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, black 100%);
+  border-radius: var(--radius-lg);
+}
+
+.timeline {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.exp-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.exp-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exp-company {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.exp-role {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.exp-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.exp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.exp-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+
+.exp-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exp-list li {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding-left: 1.25rem;
+  position: relative;
+  line-height: 1.65;
+  transition: color 0.2s;
+}
+
+.exp-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.exp-list li:hover {
+  color: var(--text);
+}
+
+#education {
+  position: relative;
+  overflow: hidden;
+}
+#education::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg-desk) left center / 45% auto no-repeat;
+  opacity: 0.03;
+  pointer-events: none;
+  mask-image: linear-gradient(270deg, transparent 40%, black 100%);
+  -webkit-mask-image: linear-gradient(270deg, transparent 40%, black 100%);
+  border-radius: var(--radius-lg);
+}
+
+/* ===== EDUCATION & CERTS ===== */
+.edu-cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 4rem;
+}
+
+.edu-card, .cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  transition: all 0.4s var(--transition);
+}
+
+.edu-card:hover, .cert-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+.edu-school {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.edu-major {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.honor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.honor-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.honor-item:last-child {
+  border-bottom: none;
+}
+
+.honor-item i {
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+.edu-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.cert-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.cert-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.cert-badge {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: var(--accent-soft);
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.cert-badge:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tool-tag {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.tool-tag:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background: var(--accent);
+  border-radius: var(--radius-lg);
+  margin: 4rem 2vw 2rem;
+  padding: 6rem 4vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.cta-desc {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.3s var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 2rem 4vw;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero { padding: 7rem 6vw 4rem; }
+  .hero-subtitle { font-size: 0.9rem; letter-spacing: 0.1em; }
+  .hero-desc { font-size: 0.78rem; }
+  .adv-grid { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 3rem; }
+  .adv-card { padding: 2rem 1.5rem; text-align: left; }
+  .adv-card-icon { margin: 0 0 1.25rem 0; }
+  .adv-card-num { top: 1rem; right: 1rem; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .project-list { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .more-slide { gap: 1rem; padding: 0 0.25rem; }
+  .more-thumb { width: 36%; }
+  .more-body { padding: 1.25rem; }
+  .edu-cert-grid { grid-template-columns: 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+  .project-list { grid-template-columns: 1fr; }
+  .more-slide { gap: 0.75rem; padding: 0 0.25rem; }
+  .more-card { flex-direction: row; }
+  .more-thumb { width: 40%; }
+  .more-thumb::before { padding-bottom: 130%; }
+  .more-body { padding: 1rem; }
+  .more-title { font-size: 0.9rem; }
+  .more-desc { -webkit-line-clamp: 3; }
+  .hero { min-height: auto; padding-top: 6rem; }
+  .hero-name { font-size: 1.4rem; }
+  .hero-subtitle { font-size: 0.78rem; letter-spacing: 0.08em; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .section { padding: 4rem 4vw; }
+  .more-section { padding: 4rem 4vw; }
+  .hero { min-height: auto; padding-top: 6rem; }
+  .hero-info { gap: 0.4rem; }
+  .stat-num { font-size: 1.5rem; }
+  .adv-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .projects-section { margin: 0; border-radius: 0; padding: 4rem 4vw; }
+  .skills-section { margin: 0; border-radius: 0; padding: 4rem 4vw; }
+  .cta-section { margin: 0; border-radius: 0; }
+  .project-num { font-size: 2rem; }
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg);
+  z-index: 99;
+  padding: 6rem 2rem 2rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+.mobile-menu a {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.mobile-menu a:hover {
+  color: var(--accent);
+}
+
+/* ===== FLOATING AMBIENT ELEMENTS ===== */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(92,107,58,0.06) 0%, transparent 70%);
+  top: -10%;
+  right: -5%;
+  animation: orbFloat1 18s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(92,107,58,0.04) 0%, transparent 70%);
+  bottom: 30%;
+  left: -8%;
+  animation: orbFloat2 22s ease-in-out infinite;
+}
+
+.orb-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(180,160,120,0.05) 0%, transparent 70%);
+  top: 50%;
+  right: 10%;
+  animation: orbFloat3 16s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 30px) scale(1.05); }
+  66% { transform: translate(20px, -20px) scale(0.95); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.08); }
+  66% { transform: translate(-20px, 20px) scale(0.92); }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-25px, 35px) scale(1.1); }
+}
+
+/* Subtle noise texture overlay for depth */
+.noise-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+</style>
+</head>
+<body>
+
+<!-- Ambient floating orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- Subtle film grain texture overlay -->
+<div class="noise-overlay"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-brand" style="visibility:hidden">.</a>
+  <ul class="nav-links">
+    <li>
+      <a href="#home" class="active">首页 <span class="font-mono" style="font-size:0.6rem;color:var(--text-muted);margin-left:2px;">Home</span></a>
+      <div class="mega-dropdown">
+        <div class="mega-item"><span class="mega-label">回到顶部</span><span class="mega-sublabel">Hero</span></div>
+      </div>
+    </li>
+    <li>
+      <a href="#projects">项目 <span class="font-mono" style="font-size:0.6rem;color:var(--text-muted);margin-left:2px;">Work</span></a>
+      <div class="mega-dropdown">
+        <div class="mega-item"><span class="mega-label">IP火锅节</span><span class="mega-sublabel">Campaign</span></div>
+        <div class="mega-item"><span class="mega-label">全渠道增长</span><span class="mega-sublabel">Growth</span></div>
+        <div class="mega-item"><span class="mega-label">品牌文化传播</span><span class="mega-sublabel">Branding</span></div>
+      </div>
+    </li>
+    <li>
+      <a href="#advantages">优势 <span class="font-mono" style="font-size:0.6rem;color:var(--text-muted);margin-left:2px;">Edge</span></a>
+      <div class="mega-dropdown">
+        <div class="mega-item"><span class="mega-label">AI工具搭建</span><span class="mega-sublabel">AI</span></div>
+        <div class="mega-item"><span class="mega-label">部门管理</span><span class="mega-sublabel">Mgmt</span></div>
+        <div class="mega-item"><span class="mega-label">双重视角</span><span class="mega-sublabel">Both</span></div>
+      </div>
+    </li>
+    <li>
+      <a href="#skills">能力 <span class="font-mono" style="font-size:0.6rem;color:var(--text-muted);margin-left:2px;">Skills</span></a>
+      <div class="mega-dropdown">
+        <div class="mega-item"><span class="mega-label">营销策划</span><span class="mega-sublabel">Plan</span></div>
+        <div class="mega-item"><span class="mega-label">内容增长</span><span class="mega-sublabel">Content</span></div>
+        <div class="mega-item"><span class="mega-label">数据分析</span><span class="mega-sublabel">Data</span></div>
+        <div class="mega-item"><span class="mega-label">团队SOP</span><span class="mega-sublabel">Ops</span></div>
+      </div>
+    </li>
+
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <a href="javascript:void(0)" class="nav-cta" id="contactBtn">联系我</a>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">首页</a>
+  <a href="#projects">项目</a>
+  <a href="#advantages">优势</a>
+  <a href="#skills">能力</a>
+
+  <a href="#contact">联系我</a>
+</div>
+
+<!-- Contact Panel -->
+<div class="contact-panel-overlay" id="contactOverlay"></div>
+<div class="contact-panel" id="contactPanel">
+  <button class="contact-close" id="contactClose" aria-label="关闭"><i class="fas fa-times"></i></button>
+  <h3 class="contact-title">与我联系</h3>
+  <p class="contact-subtitle">期待与您探讨品牌增长与团队效率提升方案。</p>
+  <div class="contact-info">
+    <div class="contact-row">
+      <div class="contact-icon"><i class="fas fa-user"></i></div>
+      <div>
+        <div class="contact-label">姓名</div>
+        <div class="contact-value">Jinni</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-center">
+
+    <!-- Name -->
+    <h1 class="hero-name reveal" style="margin-bottom:0.5rem;">Jinnie</h1>
+    <!-- Subtitle -->
+    <p class="hero-subtitle reveal reveal-delay-1" style="margin-bottom:2.5rem;">策略营销案例展示</p>
+    <!-- Tags -->
+    <div class="hero-info reveal reveal-delay-2">
+      <span class="info-tag">品牌IP策划</span>
+      <span class="info-tag">全案营销</span>
+      <span class="info-tag">内容传播</span>
+      <span class="info-tag">数据分析</span>
+      <span class="info-tag">团队管理</span>
+      <span class="info-tag">AI + SOP</span>
+    </div>
+
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <i class="fas fa-arrow-down"></i>
+  </div>
+</section>
+
+<!-- Projects -->
+<div class="projects-section" id="projects">
+  <div class="projects-inner">
+    <div class="reveal">
+      <span class="section-label">Featured Projects</span>
+      <h2 class="section-title">操盘 S 级品牌活动<br><em style="font-style:italic;color:var(--accent);">高光成果</em></h2>
+    </div>
+    <div class="project-list">
+      <!-- Project 01 -->
+      <div class="project-item reveal" onclick="window.open('./project-ip66.html', '_blank', 'noopener,noreferrer')" style="cursor:pointer;">
+        <div class="project-image-wrap">
+          <span class="project-num">01</span>
+          <img src="images/project-ip66.jpg" alt="八合里66火锅节">
+        </div>
+        <div class="project-content">
+          <span class="project-tag">品牌 IP 节</span>
+          <h3 class="project-title">✨ 打造品牌年度 IP 节</h3>
+          <p class="project-desc">品牌年度"八合里66火锅节"。溯源直播、超头短直、星图品宣、门店活动...将搜索流量带动生意转化，同时强化品宣效果。</p>
+          <a href="./project-ip66.html" target="_blank" rel="noopener noreferrer" class="project-link">查看详情 <i class="fas fa-arrow-right" style="font-size:0.65rem;"></i></a>
+        </div>
+      </div>
+      <!-- Project 02 -->
+      <div class="project-item reveal">
+        <div class="project-image-wrap">
+          <span class="project-num">02</span>
+          <img src="images/project-sales.jpg" alt="全渠道销售">
+        </div>
+        <div class="project-content">
+          <span class="project-tag">全渠道增长</span>
+          <h3 class="project-title">📈 全渠道年度销售持续增长</h3>
+          <p class="project-desc">全年推动小红书种草与话题强直推，统筹与抖音、美团平台的平台运营合作，包括流量推广、智选投流、人群推荐等，实现主动拦截兴趣客群。</p>
+          
+        </div>
+      </div>
+      <!-- Project 03 -->
+      <div class="project-item reveal" onclick="window.open('./project-viral.html', '_blank', 'noopener,noreferrer')" style="cursor:pointer;">
+        <div class="project-image-wrap">
+          <span class="project-num">03</span>
+          <img src="images/project-viral.jpg" alt="品牌文化传播">
+        </div>
+        <div class="project-content">
+          <span class="project-tag">内容传播</span>
+          <h3 class="project-title">🎯 强输出品牌文化与定位</h3>
+          <p class="project-desc">根据企业与品牌调性，策划在地非遗文化主题内容，联合外籍达人，引爆全网播放量破亿，带动当月品牌搜索与到店客流。</p>
+          <a href="./project-viral.html" target="_blank" rel="noopener noreferrer" class="project-link">查看详情 <i class="fas fa-arrow-right" style="font-size:0.65rem;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 更多惊喜品牌活动营销 -->
+
+<section class="section" id="advantages">
+  <span class="section-label reveal">Advantages</span>
+  <h2 class="section-title reveal">个人优势<br><em style="font-style:italic;color:var(--accent);">持续自我增值</em></h2>
+  <div class="adv-grid">
+    <!-- 卡片1：左 -->
+    <div class="adv-card reveal reveal-delay-1">
+      <div class="adv-card-num">01</div>
+      <div class="adv-card-icon"><i class="fas fa-microchip"></i></div>
+      <h3 class="adv-card-title">业务与AI · 搭建链式流程</h3>
+      <p class="adv-card-desc">持续关注企业运作流程，主动研究AI工具与智能体等优化工作流</p>
+      <span class="adv-card-quote">推动团队从重复劳动转向策略思考，已将AI工具融入日常工作标配</span>
+    </div>
+    <!-- 卡片2：中 -->
+    <div class="adv-card reveal reveal-delay-2">
+      <div class="adv-card-num">02</div>
+      <div class="adv-card-icon"><i class="fas fa-chalkboard-user"></i></div>
+      <h3 class="adv-card-title">传播执行 · 跃迁部门管理</h3>
+      <p class="adv-card-desc">迭代沉淀工作机制协同，持续推进核心项目落地</p>
+      <span class="adv-card-quote">亲历全年营销策划、预算制定、团队搭建与SOP协同；通过跨部门沟通与周期性向上反馈，持续输出可量化结果</span>
+    </div>
+    <!-- 卡片3：右 -->
+    <div class="adv-card reveal reveal-delay-3">
+      <div class="adv-card-num">03</div>
+      <div class="adv-card-icon"><i class="fas fa-handshake"></i></div>
+      <h3 class="adv-card-title">品牌+C端营销 · 双重触觉</h3>
+      <p class="adv-card-desc">既懂品牌方定位理念，也精通热点创作与交付逻辑</p>
+      <span class="adv-card-quote">持续与抖音、点评、小红书等平台及头部服务商合作，保障推广投放高效落地</span>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<div class="skills-section" id="skills">
+  <div class="skills-inner">
+    <div class="reveal">
+      <span class="section-label">Core Capabilities</span>
+      <h2 class="section-title">核心能力<br><em style="font-style:italic;color:var(--accent);">在岗工作内容</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-header">
+          <div class="skill-num">01</div>
+          <i class="skill-icon fas fa-chart-pie"></i>
+          <h3 class="skill-title">全案营销策划</h3>
+        </div>
+        <span class="skill-hint">展开详情 ↓</span>
+        <div class="skill-body">
+          <p class="skill-desc">依据周、月、季度、年度节奏，梳理产品与品牌全渠道活动策划与预算投入</p>
+          <span class="skill-quote">建立活动S~C分级评估模型，资源向高ROI项目倾斜，形成可迭代复用的策略方案</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-header">
+          <div class="skill-num">02</div>
+          <i class="skill-icon fas fa-fire"></i>
+          <h3 class="skill-title">内容与增长</h3>
+        </div>
+        <span class="skill-hint">展开详情 ↓</span>
+        <div class="skill-body">
+          <p class="skill-desc">持续关注互联网与平台的热点，定期协同全渠道矩阵粉丝管理</p>
+          <span class="skill-quote">抖音、小红书、微信矩阵粉丝从20w增长至80w，多次产出单条播放量百万级爆款内容</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-3">
+        <div class="skill-header">
+          <div class="skill-num">03</div>
+          <i class="skill-icon fas fa-chart-line"></i>
+          <h3 class="skill-title">数据驱动决策</h3>
+        </div>
+        <span class="skill-hint">展开详情 ↓</span>
+        <div class="skill-body">
+          <p class="skill-desc">销售平台与种草平台定期数据分析，优化VV、ROI与转化</p>
+          <span class="skill-quote">搭建日更数据看板，让投放决策从"凭感觉"转向"靠数据"，显著减少无效预算浪费</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-header">
+          <div class="skill-num">04</div>
+          <i class="skill-icon fas fa-people-arrows"></i>
+          <h3 class="skill-title">团队与SOP管理</h3>
+        </div>
+        <span class="skill-hint">展开详情 ↓</span>
+        <div class="skill-body">
+          <p class="skill-desc">搭建市场职能团队，利用AI提效，持续完善市场职能组与跨部门各板块工作流程</p>
+          <span class="skill-quote">落地工具矩阵：筷子科技（视频生成+矩阵投放）、飞书（热点筛选推送）、钉钉多维表格（跨职能协同），让跨职能协作从"找人催"变成"走流程"</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-header">
+          <div class="skill-num">05</div>
+          <i class="skill-icon fas fa-robot"></i>
+          <h3 class="skill-title">技术工具应用</h3>
+        </div>
+        <span class="skill-hint">展开详情 ↓</span>
+        <div class="skill-body">
+          <p class="skill-desc">鼓励团队积极使用AI工具进行实操工作</p>
+          <span class="skill-quote">即梦（热点海报/视频素材）、KIMI（HTML/汇报文件）、Deepseek（数据分析/漏洞筛查）——让团队从重复劳动中解放，聚焦策略思考</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-3">
+        <div class="skill-header">
+          <div class="skill-num">06</div>
+          <i class="skill-icon fas fa-chart-simple"></i>
+          <h3 class="skill-title">市场洞察与用户洞察</h3>
+        </div>
+        <span class="skill-hint">展开详情 ↓</span>
+        <div class="skill-body">
+          <p class="skill-desc">定期参与行业大会、定期组织消费者调研会，持续了解B端决策链与C端消费心理</p>
+          <span class="skill-quote">持续跟踪"必吃榜颁奖、红餐网"等行业风向标讲座，将外部洞察转化为内部策略建议，为产品及营销方向提供输入</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="more-section" id="more-projects">
+  <div class="reveal" style="margin-bottom: 3rem;">
+    <span class="section-label">More Campaigns</span>
+    <h2 class="section-title">更多惊喜<br><em style="font-style:italic;color:var(--accent);">品牌活动营销</em></h2>
+  </div>
+  <div class="more-carousel">
+    <div class="more-track">
+      <!-- Slide 1 -->
+      <div class="more-slide">
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-01.jpg" alt="潮汕老爷保号" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 01</span>
+        <h3 class="more-title">潮汕老爷保号</h3>
+        <p class="more-desc">新年伊始，结合八合里品牌的非遗潮汕文化与当代玄学文化在年轻人圈层里热度，而策划的节点文化营销</p>
+      </div>
+    </div>
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-02.jpg" alt="八合里长沙爱情故事" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 02</span>
+        <h3 class="more-title">八合里长沙爱情故事</h3>
+        <p class="more-desc">八合里的长沙爱情故事，为爱奔赴700公里（长沙首店开业）</p>
+      </div>
+    </div>
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-03.jpg" alt="一日店长·体验潮汕待客之道" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 03</span>
+        <h3 class="more-title">一日店长·体验潮汕待客之道</h3>
+        <p class="more-desc">广州黑金店首落天德广场，诚邀广州高话题热度的"电子榨菜厂"成员"付强Roy"，来八合里门店担任一日店长</p>
+      </div>
+    </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="more-slide">
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-04.jpg" alt="来自汕头的上上签" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 04</span>
+        <h3 class="more-title">来自汕头的上上签</h3>
+        <p class="more-desc">八合里带上自家"牛有牛味"的牛肉火锅和最有诚意的传统文化竹签筒，致敬顺德人对食物的"鲜"和"本味"</p>
+      </div>
+    </div>
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-05.jpg" alt="重生之我在八合里修"鲜"" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 05</span>
+        <h3 class="more-title">重生之我在八合里修"鲜"</h3>
+        <p class="more-desc">八合里首落杭州西湖，结合景点经典电影文化，邀请COSER扮演白蛇与青蛇，出席八合里"一日店长"签售会</p>
+      </div>
+    </div>
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-06.jpg" alt="自己人入口" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 06</span>
+        <h3 class="more-title">自己人入口</h3>
+        <p class="more-desc">潮汕话"胶己人"和粤语"自己人"发音相近，利用一语双关的组合性，暗喻两地语言文化的共鸣</p>
+      </div>
+    </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="more-slide">
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-07.jpg" alt="以非遗灯笼·照亮万家灯火" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 07</span>
+        <h3 class="more-title">以非遗灯笼·照亮万家灯火</h3>
+        <p class="more-desc">汕头的心事，藏在中秋的油纸灯笼里，一盏非遗灯笼、一顿非遗火锅，寄托来自汕头"阖家幸福"的祝愿</p>
+      </div>
+    </div>
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-08.jpg" alt="汕头入冬第一煲" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 08</span>
+        <h3 class="more-title">汕头入冬第一煲</h3>
+        <p class="more-desc">2008年，汕头巷子里，八合里从汕头一个23平方米的小摊开始发家，如今八合里再次走进广州</p>
+      </div>
+    </div>
+    <div class="more-card">
+      <div class="more-thumb">
+        <img src="images/campaigns/campaign-09.jpg" alt="冬天第一顿火锅就吃八合里" loading="lazy">
+      </div>
+      <div class="more-body">
+        <span class="more-tag">Campaign 09</span>
+        <h3 class="more-title">冬天第一顿火锅就吃八合里</h3>
+        <p class="more-desc">立冬已至，应季而食。八合里冬季上新"鲜人参锅底"，填补冬天对健康滋补的需求</p>
+      </div>
+    </div>
+      </div>
+    </div>
+  </div>
+  <div class="more-dots">
+    <span class="more-dot active" data-slide="0"></span>
+    <span class="more-dot" data-slide="1"></span>
+    <span class="more-dot" data-slide="2"></span>
+  </div>
+
+
+<!-- Experience & Education removed -->
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <h2 class="cta-title">期待与您合作</h2>
+    <p class="cta-desc">品牌运营与 AI 增效实践者，欢迎沟通探讨品牌增长与团队效率提升方案。</p>
+    <a href="#" class="cta-btn">
+      <i class="fas fa-envelope"></i> 发送邮件
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>© 2025 品牌运营与AI增效实践 | 极简格调</p>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Contact panel
+  const contactBtn = document.getElementById('contactBtn');
+  const contactPanel = document.getElementById('contactPanel');
+  const contactOverlay = document.getElementById('contactOverlay');
+  const contactClose = document.getElementById('contactClose');
+  
+  function openContact() {
+    contactPanel.classList.add('open');
+    contactOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeContact() {
+    contactPanel.classList.remove('open');
+    contactOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  contactBtn.addEventListener('click', openContact);
+  contactClose.addEventListener('click', closeContact);
+  contactOverlay.addEventListener('click', closeContact);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeContact();
+  });
+
+  // Mobile menu
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    navToggle.innerHTML = mobileMenu.classList.contains('open') 
+      ? '<i class="fas fa-times"></i>' 
+      : '<i class="fas fa-bars"></i>';
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    });
+  });
+
+  // Scroll reveal
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // Active nav link
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 150) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Project detail popup
+  function openDetail(pid) {
+    const win = window.open();
+    if (!win) { alert("请允许弹出窗口查看案例详情"); return; }
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>案例详情 · Jinni</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><style>body{background:#FAFAF8;font-family:'Inter',system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}.card{background:#fff;max-width:560px;border-radius:20px;padding:3rem;text-align:center;border:1px solid rgba(0,0,0,0.06);box-shadow:0 20px 60px rgba(0,0,0,0.06)}h2{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:400;margin:1.25rem 0 0.75rem;color:#1A1A1A}p{color:#5A5A5A;font-size:0.85rem;line-height:1.7;margin-bottom:1.5rem}.icon{width:56px;height:56px;border-radius:14px;background:rgba(92,107,58,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto;color:#5C6B3A;font-size:1.25rem}.back-btn{display:inline-flex;align-items:center;gap:0.5rem;background:#5C6B3A;color:#fff;padding:0.65rem 1.5rem;border-radius:100px;text-decoration:none;font-size:0.8rem;font-weight:500;transition:all 0.3s}.back-btn:hover{background:#4A5A2E;transform:translateY(-1px)}</style></head><body><div class="card"><div class="icon"><i class="fas fa-file-alt"></i></div><h2>案例资料准备中</h2><p>Jinni Croal 正在完善本次活动详细复盘与数据洞察，敬请期待后续更新。</p><a href="#" onclick="window.close()" class="back-btn">关闭窗口</a></div></body></html>`);
+  }
+
+</script>
+
+<script>
+/* ===== Carousel Dot Indicators ===== */
+(function() {
+  const dots = document.querySelectorAll('.more-dot');
+  const track = document.querySelector('.more-track');
+  if (!track || dots.length === 0) return;
+
+  let current = 0;
+
+  // Update dots based on animation progress
+  setInterval(function() {
+    current = (current + 1) % 3;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }, 5000);
+
+  // Click to jump
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', function() {
+      current = idx;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      track.style.animation = 'none';
+      track.offsetHeight;
+      const offsets = ['0', '-100%', '-200%'];
+      track.style.transform = 'translateX(' + offsets[idx] + ')';
+      setTimeout(function() {
+        track.style.transform = '';
+        track.style.animation = '';
+      }, 5000);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

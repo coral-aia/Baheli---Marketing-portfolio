@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八合里66潮汕牛肉火锅节 — 品牌年度IP策划全案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== ROOT VARIABLES (与主站100%一致) ===== */
+:root {
+  --bg:        #FAFAF8;
+  --bg-warm:   #F5F4F0;
+  --surface:   #FFFFFF;
+  --text:      #1A1A1A;
+  --text-secondary: #5A5A5A;
+  --text-muted:     #999999;
+  --accent:    #5C6B3A;
+  --accent-hover:   #4A5A2E;
+  --accent-soft:    rgba(92, 107, 58, 0.08);
+  --border:    rgba(0,0,0,0.06);
+  --border-hover:   rgba(0,0,0,0.12);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.03);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.06);
+  --shadow-lg: 0 24px 60px rgba(0,0,0,0.08);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+/* 全页微妙噪点纹理 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(92,107,58,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(139,149,109,0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 噪点层 */
+.noise-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none; opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat; background-size: 256px 256px;
+}
+
+/* 浮动光球 */
+.orb {
+  position: fixed; border-radius: 50%; pointer-events: none;
+  z-index: 0; filter: blur(80px); will-change: transform;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(92,107,58,0.06) 0%, transparent 70%);
+  top: -10%; right: -5%; animation: orbFloat1 18s ease-in-out infinite;
+}
+@keyframes orbFloat1 {
+  0%,100%{transform:translate(0,0)scale(1)}33%{transform:translate(-40px,30px)scale(1.05)}66%{transform:translate(20px,-20px)scale(0.95)}
+}
+
+/* ===== TYPOGRAPHY ===== */
+.font-display { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; font-weight: 400; letter-spacing: 0.02em; }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--transition), transform 0.8s var(--transition); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+/* ===== BACK FLOATING BUTTON ===== */
+.back-floating {
+  position: fixed; top: 1.5rem; left: 1.5rem; z-index: 200;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--surface); color: var(--text-secondary);
+  font-size: 0.75rem; font-weight: 500; padding: 0.55rem 1.1rem;
+  border-radius: 100px; text-decoration: none; letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s var(--transition);
+}
+.back-floating:hover {
+  border-color: var(--accent); color: var(--accent);
+  box-shadow: var(--shadow-md); transform: translateY(-1px);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 85vh; display: flex; align-items: flex-end;
+  padding: 10rem 8vw 5rem 12vw;
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(250,250,248,0.85) 0%, rgba(250,250,248,0.92) 50%, var(--bg) 100%),
+              url('../images/project-ip66.jpg') center 40% / cover no-repeat;
+}
+
+.hero-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+  color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 1.5rem; display: block;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 400;
+  line-height: 1.12; letter-spacing: -0.035em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title em { font-style: italic; color: var(--accent); }
+
+.hero-desc {
+  font-size: 0.9rem; color: var(--text-secondary);
+  line-height: 1.75; max-width: 540px; margin-bottom: 2rem;
+}
+
+/* ===== DATA BAR ===== */
+.data-bar {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 2rem 2.5rem;
+  display: flex; flex-wrap: wrap; gap: 2rem 3rem;
+  box-shadow: var(--shadow-sm); margin-bottom: 3rem;
+}
+
+.data-item { display: flex; flex-direction: column; gap: 0.35rem; }
+.data-num  { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 500; color: var(--accent); letter-spacing: -0.02em; }
+.data-label{ font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+/* ===== SECTION ===== */
+.section { padding: 5rem 8vw 5rem 12vw; max-width: 1000px; position: relative; z-index: 1; }
+.section-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+  font-weight: 500; color: var(--accent); text-transform: uppercase;
+  letter-spacing: 0.15em; margin-bottom: 1.5rem; display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 400;
+  line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 0.75rem;
+}
+.section-sub {
+  font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 2rem;
+  transition: all 0.4s var(--transition); position: relative; overflow: hidden;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--accent), transparent); opacity: 0;
+  transition: opacity 0.4s;
+}
+.card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.card:hover::before { opacity: 1; }
+
+.card-icon {
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  background: var(--accent-soft); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem; color: var(--accent); font-size: 0.9rem;
+  transition: all 0.3s var(--transition);
+}
+.card:hover .card-icon { background: var(--accent); color: #fff; }
+
+.card-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.75rem; }
+.card-text { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.75; }
+
+/* ===== IMAGE PLACEHOLDER ===== */
+.img-placeholder {
+  background: var(--bg-warm); border: 1px solid var(--border);
+  border-radius: var(--radius-md); aspect-ratio: 16/9;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.75rem; color: var(--text-muted); font-size: 0.75rem;
+  transition: all 0.3s var(--transition); overflow: hidden;
+}
+.img-placeholder:hover { border-color: var(--border-hover); }
+.img-placeholder i { font-size: 1.5rem; }
+
+.img-placeholder img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+/* ===== GRID LAYOUTS ===== */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+.grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+
+/* ===== TAG ===== */
+.tag {
+  font-size: 0.7rem; font-weight: 500; color: var(--text-secondary);
+  background: var(--accent-soft); padding: 0.3rem 0.8rem;
+  border-radius: 100px; display: inline-flex; align-items: center; gap: 5px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+.tl-item {
+  display: grid; grid-template-columns: 140px 1fr; gap: 1.5rem;
+  padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+}
+.tl-item:last-child { border-bottom: none; padding-bottom: 0; }
+.tl-phase { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; padding-top: 0.2rem; }
+.tl-content { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; }
+
+/* ===== REFS ===== */
+.refs { display: flex; flex-direction: column; gap: 0.5rem; }
+.ref-item { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; padding-left: 1rem; position: relative; }
+.ref-item::before { content: '—'; position: absolute; left: 0; color: var(--text-muted); opacity: 0.5; }
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 3rem 8vw 2rem 12vw; text-align: left;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.05em;
+  position: relative; z-index: 1;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .grid-3, .grid-2, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; }
+  .tl-item { grid-template-columns: 100px 1fr; }
+  .hero { padding: 8rem 4vw 4rem; }
+  .section { padding: 4rem 4vw; }
+  .data-bar { gap: 1.5rem 2rem; padding: 1.5rem 2rem; }
+}
+@media (max-width: 768px) {
+  .hero { min-height: 60vh; }
+  .hero-title { font-size: 2rem; }
+  .data-num { font-size: 1.4rem; }
+  .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Ambient orbs -->
+<div class="orb orb-1"></div>
+<div class="noise-overlay"></div>
+
+<!-- ===== BACK BUTTON ===== -->
+<a href="../index.html#projects" class="back-floating reveal">
+  <i class="fas fa-arrow-left"></i> 返回作品集
+</a>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="reveal">
+    <span class="hero-label">Campaign / 2021 — 2024</span>
+    <h1 class="hero-title">
+      八合里<em>66</em>潮汕牛肉<br>火锅节
+    </h1>
+    <p class="hero-desc">
+      连续4年策划品牌年度「八合里66火锅节」。溯源直播、超头短直、星图品宣、门店活动...将搜索流量带动生意转化，同时强化品宣效果。2025年以"来自汕头"作为创作源头和传播核心，打造线上多维参与体验，进一步强化"汕头正宗"品牌在地溯源心智。
+    </p>
+
+    <!-- 核心数据栏 -->
+    <div class="data-bar reveal reveal-d1">
+      <div class="data-item"><span class="data-num">1亿+</span><span class="data-label">全国门店销售额</span></div>
+      <div class="data-item"><span class="data-num">3.5亿</span><span class="data-label">全网累计曝光</span></div>
+      <div class="data-item"><span class="data-num">6887万</span><span class="data-label">抖音总GMV</span></div>
+      <div class="data-item"><span class="data-num">5300万</span><span class="data-label">美团总GTV</span></div>
+      <div class="data-item"><span class="data-num">20.2万</span><span class="data-label">直播间最高在线</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 核心动作 ===== -->
+<section class="section">
+  <span class="section-label reveal">Core Actions</span>
+  <h2 class="section-title reveal">核心动作</h2>
+  <p class="section-sub reveal">溯源直播、超头短直、星图品宣、门店活动、三端联动、搜索流量转化</p>
+
+  <div class="grid-3 reveal reveal-d1">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-video"></i></div>
+      <h3 class="card-title">溯源直播</h3>
+      <p class="card-text">16小时不间断直播，直播间架设于"汕头牛肉文化周"比赛现场，实时聚焦创始人解牛、师傅捶打牛肉丸等非遗技艺。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+      <h3 class="card-title">超头短直</h3>
+      <p class="card-text">联合头部达人短直内容输出，引爆社交媒体传播，带动品牌搜索量与到店客流双增长。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-star"></i></div>
+      <h3 class="card-title">星图品宣</h3>
+      <p class="card-text">通过星图平台进行品牌内容宣发和互动，借助内容焕新加快触达目标人群和增量人群。</p>
+    </div>
+  </div>
+
+  <!-- 动作图片占位 -->
+  <div class="grid-2 reveal" style="margin-top:2rem;">
+    <div class="img-placeholder" data-img="action-01">
+      <i class="fas fa-image"></i>
+      <span>核心动作素材 01 — 待填充</span>
+    </div>
+    <div class="img-placeholder" data-img="action-02">
+      <i class="fas fa-image"></i>
+      <span>核心动作素材 02 — 待填充</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 数据成果 ===== -->
+<section class="section" style="background:var(--bg-warm); border-radius:var(--radius-lg); margin:0 2vw;">
+  <span class="section-label reveal">Results</span>
+  <h2 class="section-title reveal">数据成果</h2>
+  <p class="section-sub reveal">登顶抖音全国日榜美食榜TOP1、抖音全国带货总榜TOP1、美团汕头美食带货日榜TOP1</p>
+
+  <div class="grid-2 reveal reveal-d1">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-trophy"></i></div>
+      <h3 class="card-title">三榜登顶</h3>
+      <p class="card-text">抖音全国日榜美食榜TOP1、抖音全国带货总榜TOP1、美团汕头美食带货日榜TOP1</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-fire"></i></div>
+      <h3 class="card-title">话题爆发</h3>
+      <p class="card-text">活动话题曝光量283.64万，投稿笔记数量1268篇，持续引爆社交媒体讨论热度。</p>
+    </div>
+  </div>
+
+  <!-- 数据截图占位 -->
+  <div class="grid-2 reveal" style="margin-top:2rem;">
+    <div class="img-placeholder" data-img="data-01">
+      <i class="fas fa-chart-line"></i>
+      <span>数据成果截图 01 — 待填充</span>
+    </div>
+    <div class="img-placeholder" data-img="data-02">
+      <i class="fas fa-chart-line"></i>
+      <span>数据成果截图 02 — 待填充</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三大平台联动 ===== -->
+<section class="section">
+  <span class="section-label reveal">Platform Strategy</span>
+  <h2 class="section-title reveal">三大平台联动<br><em style="font-style:italic;color:var(--accent);">全领域爆发</em></h2>
+
+  <!-- 抖音 -->
+  <div class="card reveal" style="margin-bottom:2rem;">
+    <div class="grid-2-1" style="align-items:center;">
+      <div>
+        <span class="tag" style="margin-bottom:1rem;display:inline-block;"><i class="fab fa-tiktok"></i> 抖音</span>
+        <h3 class="card-title" style="font-size:1.2rem;">心动大牌日IP × 看—搜—买全链路</h3>
+        <p class="card-text" style="margin-bottom:1rem;">
+          <strong style="color:var(--text);">平台策略：</strong>八合里深度绑定抖音生活服务顶级IP"心动大牌日"，构建"看—搜—买"完整转化链路。通过"心动大牌日专题页+话题品专"承接聚合挑战赛、短视频、热点视频等话题内容，实现从内容种草到搜索拦截再到下单转化的闭环。
+        </p>
+        <p class="card-text" style="margin-bottom:1rem;">
+          <strong style="color:var(--text);">直播运营创新：</strong>本次火锅节首次尝试16小时不间断直播。更富创意的是，八合里将抖音直播间直接架设于同期举行的"汕头牛肉文化周"比赛现场——当镜头实时聚焦创始人林海平在"庖丁解牛"比赛中屏息解牛、师傅捶打牛肉丸的铿锵力道、切配师傅薄如蝉翼的刀工时，线上观众得以"零距离"感受非遗魅力，直播间弹幕如潮、互动热烈。
+        </p>
+        <p class="card-text">
+          <strong style="color:var(--text);">行业价值：</strong>八合里在文化周比赛现场架设直播间这一创新，将非遗文化体验从线下延伸至线上，既强化了"新鲜只是门槛，唯一非遗才正宗"的心智锚点，也验证了"内容+交易"深度融合的抖音生态在餐饮品牌节点爆发中的战略价值。
+        </p>
+      </div>
+      <div class="img-placeholder" data-img="douyin-01">
+        <i class="fas fa-image"></i>
+        <span>抖音平台素材 — 待填充</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 美团 -->
+  <div class="card reveal" style="margin-bottom:2rem;">
+    <div class="grid-1-2" style="align-items:center;">
+      <div class="img-placeholder" data-img="meituan-01">
+        <i class="fas fa-image"></i>
+        <span>美团平台素材 — 待填充</span>
+      </div>
+      <div>
+        <span class="tag" style="margin-bottom:1rem;display:inline-block;"><i class="fas fa-utensils"></i> 美团</span>
+        <h3 class="card-title" style="font-size:1.2rem;">点星神秘盒子 × 到店消费动线闭环</h3>
+        <p class="card-text" style="margin-bottom:1rem;">
+          <strong style="color:var(--text);">平台策略：</strong>借助美团点评"点星神秘盒子"互动玩法，八合里围绕"看—搜—买"串联"到店打卡—非遗体验—福利领取"消费动线。用户浏览"66牛肉火锅节"主题笔记完成指定任务后，随机掉落"惊喜好礼"——其中3万份精选嫩肉（大份）实物奖励有效撬动了本地生活用户的参与热情，在活动期间几乎被"秒空"。
+        </p>
+        <p class="card-text">
+          <strong style="color:var(--text);">平台协同价值：</strong>美团点评作为承接用户"种草后即拔草"的本地生活关键枢纽，其高用户粘性与到店业务的高交易转化率，与抖音平台的"种草—引流"形成天然互补，共同构建了"线上曝光—线下到店"的消费闭环。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 小红书 -->
+  <div class="card reveal">
+    <div class="grid-2-1" style="align-items:center;">
+      <div>
+        <span class="tag" style="margin-bottom:1rem;display:inline-block;"><i class="fas fa-book-open"></i> 小红书</span>
+        <h3 class="card-title" style="font-size:1.2rem;">NNS惊喜盒子 × 社区种草裂变</h3>
+        <p class="card-text" style="margin-bottom:1rem;">
+          <strong style="color:var(--text);">平台策略：</strong>针对小红书生活方式分享与精准种草的社区特性，八合里采用"福利任务+话题引爆"策略：用户完成火锅节打卡浏览任务即可参与抽奖，3000份精选嫩肉（大份）持续为活动热度加码。
+        </p>
+        <p class="card-text">
+          <strong style="color:var(--text);">平台定位价值：</strong>小红书在本次"66牛肉火锅节"中承担的是"种草前置"角色——通过社区氛围营造与口碑裂变，提前沉淀用户消费决策，为抖音和美团的转化爆发积蓄势能。这一"种草在先、转化在后"的三端时序配合，构成了品牌自造节日IP的核心逻辑。
+        </p>
+      </div>
+      <div class="img-placeholder" data-img="xiaohongshu-01">
+        <i class="fas fa-image"></i>
+        <span>小红书平台素材 — 待填充</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 执行时间线 ===== -->
+<section class="section" style="background:var(--bg-warm); border-radius:var(--radius-lg); margin:0 2vw;">
+  <span class="section-label reveal">Timeline</span>
+  <h2 class="section-title reveal">执行过程</h2>
+  <p class="section-sub reveal">从前期筹备到爆发收尾，全链路时间线</p>
+
+  <div class="timeline reveal reveal-d1">
+    <div class="tl-item">
+      <div class="tl-phase">前期筹备</div>
+      <div class="tl-content">
+        确定"来自汕头"创作源头和传播核心，搭建66潮汕牛肉火锅节主题框架。联动非遗文化周资源，筹备溯源直播内容脚本与达人合作清单。
+        <!-- <div class="img-placeholder" data-img="timeline-01" style="margin-top:1rem;aspect-ratio:2/1;"><i class="fas fa-image"></i><span>筹备期素材 — 待填充</span></div> -->
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">预热期</div>
+      <div class="tl-content">
+        三端同步释放预热内容：抖音达人短视频种草、美团点星神秘盒子上线、小红书NNS惊喜盒子开启话题。核心KOL矩阵发布"来自汕头"主题内容，铺垫品牌溯源心智。
+        <!-- <div class="img-placeholder" data-img="timeline-02" style="margin-top:1rem;aspect-ratio:2/1;"><i class="fas fa-image"></i><span>预热期素材 — 待填充</span></div> -->
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">爆发期</div>
+      <div class="tl-content">
+        6月6日核心爆发日：16小时不间断直播（文化周比赛现场架设直播间），超头达人短直联动，三端搜索流量拦截同步发力。全国门店销售额破亿，直播间最高在线20.2万+。
+        <!-- <div class="img-placeholder" data-img="timeline-03" style="margin-top:1rem;aspect-ratio:2/1;"><i class="fas fa-image"></i><span>爆发期素材 — 待填充</span></div> -->
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">收尾期</div>
+      <div class="tl-content">
+        数据复盘与SOP沉淀：三平台GMV/GTV/曝光数据整合分析，用户行为路径优化建议输出。提炼「非遗+直播+节点」可复用模型，为下一年度IP节提供策略基础。
+        <!-- <div class="img-placeholder" data-img="timeline-04" style="margin-top:1rem;aspect-ratio:2/1;"><i class="fas fa-image"></i><span>收尾期素材 — 待填充</span></div> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 参考文献 ===== -->
+<section class="section">
+  <span class="section-label reveal">References</span>
+  <h2 class="section-title reveal">参考文献及<br><em style="font-style:italic;color:var(--accent);">相关资源</em></h2>
+
+  <div class="refs reveal reveal-d1">
+    <div class="ref-item">NCBD（餐宝典），《2025—2026潮汕牛肉火锅品类研究报告》，2025年12月</div>
+    <div class="ref-item">智研咨询，《潮汕牛肉火锅上下游产业链、市场行情监测及投资发展前景研究报告》，2025年3月</div>
+    <div class="ref-item">红餐产业研究院，《火锅产业发展报告2025》</div>
+    <div class="ref-item">艾瑞咨询，2025年中国本地生活服务市场规模预测</div>
+    <div class="ref-item">抖音生活服务，2025心动榜餐厅商家峰会数据</div>
+    <div class="ref-item">餐饮界，《非遗技压群雄，直播霸榜第一——八合里汕头牛肉文化周诠释"新鲜只是门槛"》，2025年6月</div>
+    <div class="ref-item">餐饮界，《直播16小时！八合里牛肉火锅节创餐饮界"耐力战"》，2025年6月</div>
+    <div class="ref-item">读特新闻，《破局者说：从23平方米小店到百亿版图》，2025年9月</div>
+    <div class="ref-item">新浪财经，《八合里66牛肉火锅节直播荣登3榜TOP1》，2025年6月</div>
+    <div class="ref-item">南方农村报，《"媒体+"贯通南北，大湾区万亿消费力驱动牛产业升级新格局》，2025年12月</div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p style="margin-bottom:0.5rem;">
+    <a href="../index.html#projects">← 返回作品集</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    策划：萧锦兰 Croal
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    八合里控股有限公司 品牌市场部
+  </p>
+  <p>© 2025 项目复盘 · 品牌运营与AI增效实践</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+  document.querySelector('.hero .reveal')?.classList.add('visible');
+  document.querySelector('.back-floating')?.classList.add('visible');
+</script>
+
+</body>
+</html>
